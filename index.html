@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K's works｜中小企業・店舗の「面倒な作業」代行</title>
+<meta name="description" content="K's worksは、Excel集計の自動化、データ整理、ホームページ更新、LINE公式アカウント運用、SNS投稿代行など、中小企業・店舗の面倒な作業を月1〜2万円で引き受ける作業代行サービスです。初回お試し1作業5,000円から。">
+<style>
+:root{
+--navy:#0f2740; --navy-deep:#0a1b2e; --teal:#1b7f7a; --teal-dark:#12605a;
+--bg:#f6f7f6; --card:#fff; --text:#24313d; --muted:#5c6b78; --line:#e1e6e9;
+--accent:#d9a65a; --accent-light:#ecc888; --radius:14px;
+--shadow:0 1px 2px rgba(15,39,64,.04),0 14px 34px -18px rgba(15,39,64,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+color:var(--text);background:var(--bg);line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased;}
+a{color:var(--teal-dark);}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+.nb{display:inline-block;}
+.media{position:relative;overflow:hidden;width:100%;
+background:repeating-linear-gradient(135deg,rgba(27,127,122,.07) 0 1px,transparent 1px 12px),linear-gradient(135deg,#e9efef,#dde7e8);}
+.media img{width:100%;height:100%;object-fit:cover;display:block;font-size:.75rem;color:var(--muted);}
+header{position:sticky;top:0;z-index:10;color:#fff;background:rgba(10,27,46,.95);
+-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);}
+header.wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:66px;}
+.logo{font-family:Georgia,"Times New Roman",serif;font-size:1.4rem;font-weight:700;letter-spacing:.05em;white-space:nowrap;}
+.logo span{color:var(--accent);}
+header nav{display:flex;gap:28px;}
+header nav a{color:#c3d3e0;text-decoration:none;font-size:.86rem;white-space:nowrap;padding:6px 0;
+border-bottom:1px solid transparent;transition:color.2s,border-color.2s;}
+header nav a:hover{color:#fff;border-bottom-color:var(--accent);}
+.hero{color:#fff;padding:80px 0 88px;
+background:radial-gradient(ellipse at 85% 10%,rgba(27,127,122,.55),transparent 60%),linear-gradient(150deg,var(--navy-deep),var(--navy) 60%,#103b46);}
+.hero.wrap{display:grid;grid-template-columns:1.15fr.85fr;gap:48px;align-items:center;}
+.hero h1{font-size:clamp(1.5rem,3.4vw,2.35rem);line-height:1.55;letter-spacing:.03em;margin-bottom:22px;font-feature-settings:"palt";}
+.hero p{color:#cfdde8;max-width:600px;}
+.hero.price{display:inline-block;margin-top:30px;padding:11px 24px;font-weight:700;font-size:.95rem;
+color:var(--accent-light);border:1px solid rgba(217,166,90,.7);border-radius:999px;background:rgba(217,166,90,.08);}
+.hero.media{aspect-ratio:4/3;border-radius:18px;background-color:#173a55;
+border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);}
+.hero.media img{color:#cfdde8;}
+section{padding:80px 0 0;scroll-margin-top:60px;}
+h2{font-size:1.55rem;color:var(--navy);margin-bottom:16px;letter-spacing:.06em;}
+h2::after{content:"";display:block;width:36px;height:2px;background:var(--accent);margin-top:12px;}
+.lead{color:var(--muted);margin-bottom:30px;}
+.note{font-size:.84rem;color:var(--muted);margin-top:18px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+box-shadow:var(--shadow);transition:transform.25s,border-color.25s;}
+.card:hover{transform:translateY(-3px);border-color:rgba(27,127,122,.45);}
+.body{padding:26px 24px 28px;}
+.icon{width:48px;height:48px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;
+background:var(--navy);color:var(--accent-light);border-radius:12px;}
+.icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.card h3{font-size:1.03rem;color:var(--navy);margin-bottom:8px;}
+.card p{font-size:.9rem;color:var(--muted);}
+table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;background:var(--card);
+border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+th,td{padding:20px 22px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);font-size:.93rem;}
+th{background:var(--navy);color:#fff;font-size:.84rem;font-weight:600;border-bottom:none;}
+tr:last-child td{border-bottom:none;}
+tr:nth-child(2) td{background:#fbf7ef;}
+td strong{color:var(--navy);}
+.yen{font-weight:700;font-size:1.05rem;color:var(--teal-dark);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;}
+.step{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:var(--radius);padding:26px 24px;}
+.step.num{display:block;font-family:Georgia,serif;font-size:2.4rem;line-height:1;color:var(--accent);margin-bottom:14px;}
+.step h3{font-size:1.02rem;color:var(--navy);margin-bottom:6px;}
+.step p{font-size:.9rem;color:var(--muted);}
+.works{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:6px 24px;}
+.works li{position:relative;padding:16px 0 16px 30px;border-bottom:1px solid var(--line);font-size:.95rem;}
+.works li:last-child{border-bottom:none;}
+.works li::before{content:"";position:absolute;left:4px;top:1.55em;width:12px;height:6px;
+border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg);}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;}
+summary{list-style:none;cursor:pointer;position:relative;padding:18px 52px 18px 22px;font-weight:700;color:var(--navy);font-size:.95rem;}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:1.4rem;font-weight:300;color:var(--teal);}
+details[open] summary::after{content:"−";}
+details p{padding:0 22px 20px;font-size:.91rem;color:var(--muted);}
+.profile{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;background:var(--card);
+border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);}
+.profile.media{aspect-ratio:1/1;border-radius:12px;}
+.profile dl{display:grid;grid-template-columns:96px 1fr;font-size:.92rem;}
+.profile dt,.profile dd{padding:11px 0;border-bottom:1px solid var(--line);}
+.profile dt{font-weight:700;color:var(--navy);}
+.profile dt:last-of-type,.profile dd:last-of-type{border-bottom:none;}
+.cta{display:grid;grid-template-columns:.8fr 1.2fr;overflow:hidden;scroll-margin-top:90px;
+margin-top:88px;margin-bottom:72px;border-radius:20px;color:#fff;background:linear-gradient(135deg,var(--navy-deep),#12434a);}
+.cta.media{aspect-ratio:4/3;align-self:center;height:100%;background-color:#1c4152;}
+.cta.media img{color:#cfdde8;}
+.cta-body{padding:44px 40px;align-self:center;}
+.cta h2{color:#fff;}
+.cta p{color:#cfdde8;margin-bottom:24px;font-size:.95rem;}
+.cta.mail{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:999px;
+background:var(--accent);color:#2f2106;font-weight:700;text-decoration:none;transition:background.2s;}
+.cta.mail:hover{background:var(--accent-light);}
+.mail svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;}
+.cta.note{color:#b9cbda;margin:14px 0 0;}
+footer{background:var(--navy-deep);padding:30px 0;color:#9fb2c3;font-size:.82rem;text-align:center;}
+@media (max-width:800px){
+header.wrap{flex-direction:column;align-items:stretch;gap:2px;padding-top:10px;padding-bottom:6px;}
+header nav{gap:20px;overflow-x:auto;scrollbar-width:none;}
+header nav::-webkit-scrollbar{display:none;}
+section{scroll-margin-top:80px;padding-top:60px;}
+.hero{padding:48px 0 56px;}
+.hero.wrap{grid-template-columns:1fr;gap:34px;}
+.cta{grid-template-columns:1fr;margin-top:64px;}
+.cta.media{aspect-ratio:16/9;height:auto;}
+.cta-body{padding:32px 24px;text-align:center;}
+.cta h2::after{margin-left:auto;margin-right:auto;}
+}
+@media (max-width:600px){
+.wrap{padding:0 18px;}
+table,tbody,tr,td{display:block;}
+tr:first-child{display:none;}
+tr{border-bottom:1px solid var(--line);padding:18px;}
+tr:last-child{border-bottom:none;}
+tr:nth-child(2){background:#fbf7ef;}
+td,tr:nth-child(2) td{padding:2px 0;border:none;background:transparent;}
+.profile{grid-template-columns:1fr;padding:22px;gap:20px;}
+.profile.media{max-width:200px;margin:0 auto;}
+.profile dl{grid-template-columns:1fr;}
+.profile dt{border-bottom:none;padding-bottom:0;}
+.profile dd{padding-top:2px;}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.card{transition:none;}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="logo">K<span>'</span>s works</div>
+<nav>
+<a href="#services">できること</a>
+<a href="#price">料金</a>
+<a href="#works">作例・実績</a>
+<a href="#faq">よくある質問</a>
+<a href="#contact">お問い合わせ</a>
+</nav>
+</div>
+</header>
+<div class="hero">
+<div class="wrap">
+<div>
+<h1><span class="nb">中小企業・店舗の</span><span class="nb">「面倒な作業」、</span><br><span class="nb">月1〜2万円で</span><span class="nb">引き取ります。</span></h1>
+<p>Excelの集計、データ整理、ホームページの更新、LINEやSNSの発信。人を1人雇うほどではないけれど、放置すると本業の時間を食ってしまう作業を、まとめてお任せください。</p>
+<span class="price">初回お試し 1作業 5,000円〜（税別）</span>
+</div>
+<div class="media">
+<img src="images/hero.jpg" alt="小さな店舗の店内で、店主がノートパソコンを使って事務作業をしている様子">
+</div>
+</div>
+</div>
+<section id="services">
+<div class="wrap">
+<h2>できること</h2>
+<p class="lead">まずは1つだけ、気になっている作業を教えてください。できるかどうかと進め方を、まず文面でお返しします。</p>
+<div class="grid">
+<div class="card"><div class="body">
+<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></div>
+<h3>Excel・スプレッドシート自動化</h3>
+<p>集計・請求書・見積書まわりの手作業をマクロやGASで自動化。CSV・Excelの整形、集計表やグラフの作成も対応します。</p>
+</div></div>
+<div class="card"><div class="body">
+<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13.5l2.5 2.5 5-5"/></svg></div>
+<h3>データ整理・入力</h3>
+<p>名簿・商品データ・物件データなどの整理、入力、重複チェック。ファイル名の一括変更やフォルダ整理もお任せください。</p>
+</div></div>
+<div class="card"><div class="body">
+<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h10"/></svg></div>
+<h3>ホームページ更新代行</h3>
+<p>お知らせ・ブログ・メニュー・料金表・営業時間などの更新、写真や文言の差し替え。「更新したいけど手が回らない」を解消します。</p>
+</div></div>
+<div class="card"><div class="body">
+<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5c0 4.1-4 7.5-9 7.5-1 0-2-.1-2.9-.4L4 20.5l1.4-3.6C3.9 15.5 3 13.6 3 11.5 3 7.4 7 4 12 4s9 3.4 9 7.5z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg></div>
+<h3>LINE公式アカウント運用</h3>
+<p>配信文の作成・設定、リッチメニューの文言更新、クーポンや予約案内の設定補助。新規開設のご相談も可能です。</p>
+</div></div>
+<div class="card"><div class="body">
+<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
+<h3>SNS投稿代行</h3>
+<p>Instagramなどの投稿文・画像の下準備と、投稿スケジュールの管理。営業しながら発信する負担を減らします。</p>
+</div></div>
+<div class="card"><div class="body">
+<div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
+<h3>定型事務の補助</h3>
+<p>Gmailの自動振り分け・通知設定、定型メールの下書き作成、資料の体裁整えなど、細かい定型作業全般に対応します。</p>
+</div></div>
+</div>
+<p class="note">※電話応対などのリアルタイム対応、税務・法務・医療など有資格者の判断が必要な業務そのものは対象外です（資料整理などの補助作業は可能です）。ホームページの新規制作も承っています（60,000円〜・税別）。</p>
+</div>
+</section>
+<section id="price">
+<div class="wrap">
+<h2>料金</h2>
+<p class="lead">いきなり大きな契約ではなく、まず1作業だけお試しいただき、仕上がりを見てからご判断ください。</p>
+<table>
+<tr><th>プラン</th><th>料金（税別）</th><th>目安の作業量</th></tr>
+<tr><td><strong>初回お試し</strong></td><td class="yen">5,000円〜 / 1作業</td><td>Excel集計の自動化1件、HP更新まとめて1回分、SNS投稿1週間分など</td></tr>
+<tr><td><strong>ライト</strong></td><td class="yen">月額 10,000円</td><td>月4時間程度まで／月2〜4件。HP更新＋SNS投稿など発信まわり中心</td></tr>
+<tr><td><strong>スタンダード</strong></td><td class="yen">月額 15,000円</td><td>月6時間程度まで／週1回ペースの定常作業。事務の面倒をまとめて</td></tr>
+<tr><td><strong>しっかり</strong></td><td class="yen">月額 20,000円</td><td>月8時間程度まで／発信＋事務の両方を任せたい方向け</td></tr>
+</table>
+<p class="note">最低契約期間はありません。解約は当月末までのお申し出で翌月から停止できます。お支払いは銀行振込です（お試しは着手前、月額プランは当月分を月初に、ホームページ制作などのプロジェクト型は着手金50％・納品時50％）。請求書を発行いたします。</p>
+</div>
+</section>
+<section id="flow">
+<div class="wrap">
+<h2>進め方</h2>
+<p class="lead">ご相談から開始まで、オンラインで完結します。</p>
+<div class="steps">
+<div class="step"><span class="num">1</span><h3>ご相談</h3><p>困っている作業の内容をメールで教えてください。できるかどうかと進め方を文面でお返しします。初回相談は無料です。</p></div>
+<div class="step"><span class="num">2</span><h3>お試し1作業</h3><p>範囲・金額・納期を決めてから着手します。納期の目安は着手から3〜5営業日です。</p></div>
+<div class="step"><span class="num">3</span><h3>月額プランへ</h3><p>仕上がりにご納得いただけたら、月額プランで継続的にお任せください。毎月末に「今月やったこと」をご報告します。</p></div>
+</div>
+</div>
+</section>
+<section id="works">
+<div class="wrap">
+<h2>作例・実績</h2>
+<p class="lead">実績はまだこれから積み上げる段階です。正直な範囲でご紹介します。</p>
+<ul class="works">
+<li>店舗ホームページの作例：<a href="https://shotaro-web.github.io/demos/" target="_blank" rel="noopener">カフェ・美容室・バーのデモサイトと料金案内</a></li>
+<li>クラウドソーシングでの受注実績：評価 ★5.0（CrowdWorks）</li>
+<li>自社メディア・SNSアカウントの運用を日常的に実施（記事作成、投稿、数字の確認まで）</li>
+<li>業務自動化ツールの自作・運用（監視、データ収集、通知の仕組みなど）</li>
+</ul>
+</div>
+</section>
+<section id="faq">
+<div class="wrap">
+<h2>よくある質問</h2>
+<p class="lead"></p>
+<details><summary>対応時間は？</summary><p>平日19時以降と土日に対応します（週20〜40時間）。会社員として働きながらの対応のため、日中の即時対応が必要な業務はお受けできません。連絡への返信は原則当日中に行います。</p></details>
+<details><summary>対応エリアは？</summary><p>埼玉県・東京都を中心に、オンラインで全国対応可能です。打ち合わせはオンライン（Zoom等）または電話で行います。</p></details>
+<details><summary>なぜこの価格なのですか？</summary><p>個人事業主として直接対応するため、制作会社や代行会社のような中間マージンがかかりません。その分を価格に反映しています。</p></details>
+<details><summary>預けたデータの扱いは？</summary><p>お預かりしたデータは作業目的以外に使用せず、契約終了時に削除します。月額プランでは秘密保持を含む契約書を交わします。</p></details>
+<details><summary>途中でやめられますか？</summary><p>月額プランに最低契約期間はありません。当月末までにお申し出いただければ、翌月から停止できます。</p></details>
+</div>
+</section>
+<section id="profile">
+<div class="wrap">
+<h2>プロフィール</h2>
+<p class="lead"></p>
+<div class="profile">
+<div class="media"><img src="images/profile.jpg" alt="ノートパソコンに向かう担当者の後ろ姿のイラスト" loading="lazy"></div>
+<dl>
+<dt>屋号</dt><dd>K's works</dd>
+<dt>代表</dt><dd>久保翔太郎</dd>
+<dt>所在地</dt><dd>埼玉県（オンライン対応・全国可）</dd>
+<dt>経歴</dt><dd>会社員エンジニアとしてプロジェクトの進行管理に従事。副業として、業務自動化・ホームページ制作・ライティング・SNS運用を受託しています。</dd>
+<dt>対応時間</dt><dd>平日19時以降・土日（週20〜40時間）</dd>
+</dl>
+</div>
+</div>
+</section>
+<div class="wrap">
+<div class="cta" id="contact">
+<div class="media"><img src="images/contact.jpg" alt="テーブルで資料とノートパソコンを見ながら相談している二人の手元" loading="lazy"></div>
+<div class="cta-body">
+<h2>お問い合わせ</h2>
+<p>「この集計、地味に時間を取られている」「更新したいけど手が回らない」——そんな作業が1つでもあれば、内容を教えてください。できるかどうかと進め方を、まず文面でお返しします。</p>
+<!-- メールアドレス確定後に href と表示を差し替える -->
+<a class="mail" href="mailto:ksworks.web@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3.5 6.5l8.5 6.5 8.5-6.5"/></svg>メールで相談する</a>
+<p class="note">ksworks.web@gmail.com</p>
+</div>
+</div>
+</div>
+<footer>
+<div class="wrap">© K's works（代表：久保翔太郎）</div>
+</footer>
+</body>
+</html>
